@@ -291,7 +291,7 @@ function getIsMobileViewport(): boolean {
 }
 
 const DESKTOP_STAGE = { zoom: 0.88, panY: -0.06 };
-const MOBILE_STAGE = { zoom: 1.92, panY: 0.04 };
+const MOBILE_STAGE = { zoom: 1.05, panY: 0.04 }; // CewekAnime is full-body: fit whole character on phones
 /** Stage zoom a phone falls back to when a second character joins the stage. */
 const MOBILE_CAST_ZOOM = 1.05;
 

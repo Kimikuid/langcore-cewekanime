@@ -1,6 +1,6 @@
 # CewekAnime Live2D Studio
 
-Studio Live2D di browser dengan karakter **CewekAnime** (25 part): face tracking
+Studio Live2D di browser dengan karakter **CewekAnime** (28 part, layer Nano Banana 3): face tracking
 lokal ARKit 52 / MediaPipe, lip-sync mikrofon, physics rambut, ekspresi, dan
 vokal A-I-U-E-O. Video kamera diproses 100% lokal di perangkat, tidak dikirim
 ke server.
