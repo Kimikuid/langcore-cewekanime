@@ -1,0 +1,33 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+coverage/
+exports/
+.wrangler/
+.env
+.env.*
+*.local
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# Local agent session logs, packaging, demos & standalone scratch assets (keep repo focused on LangCore + Skill)
+agy-session-*.md
+*.zip
+*.mp4
+bilibili-cover.jpg
+github-social-preview.png
+520954065f0b2315dac95d7df151307a.jpg
+assets-src/
+scripts/process_lumi_rig.mjs
+
+# Decoded/fetched at build time (see scripts/decode-assets.mjs, scripts/fetch-mediapipe.mjs)
+public/mediapipe/
+public/**/*.png
+public/**/*.jpg
+public/bgm/*.m4a
+electron/*.png
