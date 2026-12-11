@@ -1,0 +1,582 @@
+{
+  "schema": 2,
+  "modelName": "CewekAnime Sailor (See-through layers, LangCore Studio engine)",
+  "version": "1.0.0",
+  "canvasWidth": 1280,
+  "canvasHeight": 2010,
+  "headPivot": [
+    640,
+    880
+  ],
+  "neckPivot": [
+    640,
+    950
+  ],
+  "eyeLCenter": [
+    782,
+    679
+  ],
+  "eyeRCenter": [
+    496,
+    687
+  ],
+  "mouthCenter": [
+    643,
+    841
+  ],
+  "bust": false,
+  "parts": [
+    {
+      "id": "back_hair",
+      "name": "Back Hair",
+      "nameZh": "back_hair",
+      "group": "hair",
+      "zIndex": 0,
+      "pivot": [
+        640,
+        320
+      ],
+      "meshCols": 16,
+      "meshRows": 14,
+      "src": "./characters/cewekanime/parts/back_hair.png",
+      "bounds": {
+        "x": 61,
+        "y": 160,
+        "w": 1141,
+        "h": 1512
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "body_inner",
+      "name": "Body Inner",
+      "nameZh": "body_inner",
+      "group": "body",
+      "zIndex": 1,
+      "pivot": [
+        640,
+        1150
+      ],
+      "meshCols": 16,
+      "meshRows": 18,
+      "src": "./characters/cewekanime/parts/body_inner.png",
+      "bounds": {
+        "x": 98,
+        "y": 960,
+        "w": 1087,
+        "h": 1050
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "body_neck",
+      "name": "Body Neck",
+      "nameZh": "body_neck",
+      "group": "body",
+      "zIndex": 2,
+      "pivot": [
+        640,
+        960
+      ],
+      "meshCols": 8,
+      "meshRows": 8,
+      "src": "./characters/cewekanime/parts/body_neck.png",
+      "bounds": {
+        "x": 540,
+        "y": 832,
+        "w": 214,
+        "h": 343
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "face_base",
+      "name": "Face Base",
+      "nameZh": "face_base",
+      "group": "head",
+      "zIndex": 3,
+      "pivot": [
+        640,
+        880
+      ],
+      "meshCols": 14,
+      "meshRows": 12,
+      "src": "./characters/cewekanime/parts/face_base.png",
+      "bounds": {
+        "x": 339,
+        "y": 366,
+        "w": 605,
+        "h": 576
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "nose",
+      "name": "Nose",
+      "nameZh": "nose",
+      "group": "face",
+      "zIndex": 4,
+      "pivot": [
+        640,
+        767
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/cewekanime/parts/nose.png",
+      "bounds": {
+        "x": 631,
+        "y": 752,
+        "w": 19,
+        "h": 31
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_sclera",
+      "name": "Eye R Sclera",
+      "nameZh": "eye_R_sclera",
+      "group": "face",
+      "zIndex": 5,
+      "pivot": [
+        497,
+        686
+      ],
+      "meshCols": 10,
+      "meshRows": 8,
+      "src": "./characters/cewekanime/parts/eye_R_sclera.png",
+      "bounds": {
+        "x": 411,
+        "y": 610,
+        "w": 173,
+        "h": 152
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_sclera",
+      "name": "Eye L Sclera",
+      "nameZh": "eye_L_sclera",
+      "group": "face",
+      "zIndex": 6,
+      "pivot": [
+        781,
+        677
+      ],
+      "meshCols": 10,
+      "meshRows": 8,
+      "src": "./characters/cewekanime/parts/eye_L_sclera.png",
+      "bounds": {
+        "x": 693,
+        "y": 600,
+        "w": 177,
+        "h": 155
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_iris",
+      "name": "Eye R Iris",
+      "nameZh": "eye_R_iris",
+      "group": "face",
+      "zIndex": 7,
+      "pivot": [
+        496,
+        687
+      ],
+      "meshCols": 10,
+      "meshRows": 8,
+      "src": "./characters/cewekanime/parts/eye_R_iris.png",
+      "bounds": {
+        "x": 415,
+        "y": 614,
+        "w": 163,
+        "h": 146
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_L_iris",
+      "name": "Eye L Iris",
+      "nameZh": "eye_L_iris",
+      "group": "face",
+      "zIndex": 8,
+      "pivot": [
+        782,
+        679
+      ],
+      "meshCols": 10,
+      "meshRows": 8,
+      "src": "./characters/cewekanime/parts/eye_L_iris.png",
+      "bounds": {
+        "x": 700,
+        "y": 605,
+        "w": 165,
+        "h": 148
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_R_crease",
+      "name": "Eye R Crease",
+      "nameZh": "eye_R_crease",
+      "group": "face",
+      "zIndex": 9,
+      "pivot": [
+        527,
+        614
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/cewekanime/parts/eye_R_crease.png",
+      "bounds": {
+        "x": 486,
+        "y": 601,
+        "w": 82,
+        "h": 26
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_crease",
+      "name": "Eye L Crease",
+      "nameZh": "eye_L_crease",
+      "group": "face",
+      "zIndex": 10,
+      "pivot": [
+        749,
+        608
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/cewekanime/parts/eye_L_crease.png",
+      "bounds": {
+        "x": 706,
+        "y": 594,
+        "w": 86,
+        "h": 28
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_closed",
+      "name": "Eye R Closed",
+      "nameZh": "eye_R_closed",
+      "group": "face",
+      "zIndex": 11,
+      "pivot": [
+        502,
+        720
+      ],
+      "meshCols": 10,
+      "meshRows": 6,
+      "src": "./characters/cewekanime/parts/eye_R_closed.png",
+      "bounds": {
+        "x": 421,
+        "y": 686,
+        "w": 163,
+        "h": 59
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_closed",
+      "name": "Eye L Closed",
+      "nameZh": "eye_L_closed",
+      "group": "face",
+      "zIndex": 12,
+      "pivot": [
+        780,
+        713
+      ],
+      "meshCols": 10,
+      "meshRows": 6,
+      "src": "./characters/cewekanime/parts/eye_L_closed.png",
+      "bounds": {
+        "x": 698,
+        "y": 677,
+        "w": 164,
+        "h": 60
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_cavity",
+      "name": "Mouth Cavity",
+      "nameZh": "mouth_cavity",
+      "group": "face",
+      "zIndex": 13,
+      "pivot": [
+        644,
+        858
+      ],
+      "meshCols": 10,
+      "meshRows": 8,
+      "src": "./characters/cewekanime/parts/mouth_cavity.png",
+      "bounds": {
+        "x": 535,
+        "y": 793,
+        "w": 217,
+        "h": 116
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_pout",
+      "name": "Mouth Pout",
+      "nameZh": "mouth_pout",
+      "group": "face",
+      "zIndex": 14,
+      "pivot": [
+        642,
+        841
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "src": "./characters/cewekanime/parts/mouth_pout.png",
+      "bounds": {
+        "x": 619,
+        "y": 818,
+        "w": 47,
+        "h": 47
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_closed",
+      "name": "Mouth Closed",
+      "nameZh": "mouth_closed",
+      "group": "face",
+      "zIndex": 15,
+      "pivot": [
+        643,
+        836
+      ],
+      "meshCols": 10,
+      "meshRows": 5,
+      "src": "./characters/cewekanime/parts/mouth_closed.png",
+      "bounds": {
+        "x": 587,
+        "y": 815,
+        "w": 112,
+        "h": 43
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_R",
+      "name": "Brow R",
+      "nameZh": "brow_R",
+      "group": "face",
+      "zIndex": 16,
+      "pivot": [
+        487,
+        548
+      ],
+      "meshCols": 10,
+      "meshRows": 4,
+      "src": "./characters/cewekanime/parts/brow_R.png",
+      "bounds": {
+        "x": 414,
+        "y": 519,
+        "w": 146,
+        "h": 59
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_L",
+      "name": "Brow L",
+      "nameZh": "brow_L",
+      "group": "face",
+      "zIndex": 17,
+      "pivot": [
+        779,
+        536
+      ],
+      "meshCols": 10,
+      "meshRows": 4,
+      "src": "./characters/cewekanime/parts/brow_L.png",
+      "bounds": {
+        "x": 706,
+        "y": 512,
+        "w": 147,
+        "h": 49
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_R_angry",
+      "name": "Brow R Angry",
+      "nameZh": "brow_R_angry",
+      "group": "face",
+      "zIndex": 18,
+      "pivot": [
+        528,
+        595
+      ],
+      "meshCols": 10,
+      "meshRows": 4,
+      "src": "./characters/cewekanime/parts/brow_R_angry.png",
+      "bounds": {
+        "x": 442,
+        "y": 561,
+        "w": 173,
+        "h": 69
+      },
+      "visible": false,
+      "opacity": 1
+    },
+    {
+      "id": "brow_L_angry",
+      "name": "Brow L Angry",
+      "nameZh": "brow_L_angry",
+      "group": "face",
+      "zIndex": 19,
+      "pivot": [
+        766,
+        582
+      ],
+      "meshCols": 10,
+      "meshRows": 4,
+      "src": "./characters/cewekanime/parts/brow_L_angry.png",
+      "bounds": {
+        "x": 700,
+        "y": 550,
+        "w": 132,
+        "h": 64
+      },
+      "visible": false,
+      "opacity": 1
+    },
+    {
+      "id": "brow_R_troubled",
+      "name": "Brow R Troubled",
+      "nameZh": "brow_R_troubled",
+      "group": "face",
+      "zIndex": 20,
+      "pivot": [
+        517,
+        558
+      ],
+      "meshCols": 10,
+      "meshRows": 4,
+      "src": "./characters/cewekanime/parts/brow_R_troubled.png",
+      "bounds": {
+        "x": 436,
+        "y": 531,
+        "w": 163,
+        "h": 54
+      },
+      "visible": false,
+      "opacity": 1
+    },
+    {
+      "id": "brow_L_troubled",
+      "name": "Brow L Troubled",
+      "nameZh": "brow_L_troubled",
+      "group": "face",
+      "zIndex": 21,
+      "pivot": [
+        769,
+        532
+      ],
+      "meshCols": 10,
+      "meshRows": 4,
+      "src": "./characters/cewekanime/parts/brow_L_troubled.png",
+      "bounds": {
+        "x": 664,
+        "y": 482,
+        "w": 210,
+        "h": 101
+      },
+      "visible": false,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_R",
+      "name": "Hair Side R",
+      "nameZh": "hair_side_R",
+      "group": "hair",
+      "zIndex": 22,
+      "pivot": [
+        490,
+        300
+      ],
+      "meshCols": 10,
+      "meshRows": 18,
+      "src": "./characters/cewekanime/parts/hair_side_R.png",
+      "bounds": {
+        "x": 333,
+        "y": 243,
+        "w": 314,
+        "h": 1340
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_L",
+      "name": "Hair Side L",
+      "nameZh": "hair_side_L",
+      "group": "hair",
+      "zIndex": 23,
+      "pivot": [
+        788,
+        300
+      ],
+      "meshCols": 10,
+      "meshRows": 18,
+      "src": "./characters/cewekanime/parts/hair_side_L.png",
+      "bounds": {
+        "x": 631,
+        "y": 239,
+        "w": 315,
+        "h": 1371
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_bangs",
+      "name": "Hair Bangs",
+      "nameZh": "hair_bangs",
+      "group": "hair",
+      "zIndex": 24,
+      "pivot": [
+        638,
+        300
+      ],
+      "meshCols": 16,
+      "meshRows": 12,
+      "src": "./characters/cewekanime/parts/hair_bangs.png",
+      "bounds": {
+        "x": 402,
+        "y": 243,
+        "w": 473,
+        "h": 404
+      },
+      "visible": true,
+      "opacity": 1
+    }
+  ]
+}

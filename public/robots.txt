@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://kimikuid.github.io/langcore-cewekanime/sitemap.xml
