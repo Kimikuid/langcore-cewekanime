@@ -422,7 +422,19 @@ export class WebGLArtMeshRenderer {
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
         gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+        // Mobile GPUs (e.g. PowerVR GE8320) cap textures at 4096; an oversized
+        // atlas silently uploads as incomplete/black. Downscale to fit.
+        const maxTex = gl.getParameter(gl.MAX_TEXTURE_SIZE) || 4096;
+        let src = img;
+        if (img.width > maxTex || img.height > maxTex) {
+          const k = maxTex / Math.max(img.width, img.height);
+          const c = document.createElement('canvas');
+          c.width = Math.max(1, Math.floor(img.width * k));
+          c.height = Math.max(1, Math.floor(img.height * k));
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          src = c;
+        }
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
         done++;
         onProgress?.(done, total);
         return tex;

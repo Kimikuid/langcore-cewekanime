@@ -316,7 +316,7 @@ async function start() {
     render();
   }
   function resize() {
-    renderer.resize(innerWidth,innerHeight,Math.min(2,devicePixelRatio || 1));
+    renderer.resize(innerWidth,innerHeight,Math.min(1.5,devicePixelRatio || 1));
     if(view!=='custom') focus(view);
   }
   function project(x,y) {
