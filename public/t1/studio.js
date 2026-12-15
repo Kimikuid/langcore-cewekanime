@@ -1,8 +1,8 @@
 // Antigravity Studio V3, adapted for project-specific layer manifests.
 // The V3 example keeps its full solver under templates/studio-v3.
-import { WebGLArtMeshRenderer } from './artmesh.js';
+import { WebGLArtMeshRenderer } from './artmesh.js?v=20261215c';
 
-import { PixelAttributionInspector, screenToCanvas4K } from './pixel-inspector.js';
+import { PixelAttributionInspector, screenToCanvas4K } from './pixel-inspector.js?v=20261215c';
 
 const $ = id => document.getElementById(id);
 const all = selector => [...document.querySelectorAll(selector)];
@@ -30,7 +30,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const has = (obj, key) => Object.hasOwn(obj, key);
 
 async function start() {
-  const response = await fetch('./rig.json', {cache:'no-cache'});
+  const response = await fetch('./rig.json?v=20261215c', {cache:'no-cache'});
   if (!response.ok) throw Error('缺少 rig.json，请重新构建工作台。');
   const rig = await response.json();
   const [w,h] = rig.canvasSize;
@@ -113,7 +113,7 @@ async function start() {
   if (files.includes('master.png')) {
     const master=new Image();
     master.alt='原画';
-    master.src='./master.png';
+    master.src='./master.png?v=20261215c';
     $('original').append(master);
     $('resources').hidden=$('original').hidden=false;
   }

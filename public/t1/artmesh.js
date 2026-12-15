@@ -412,7 +412,7 @@ export class WebGLArtMeshRenderer {
           const el = new Image();
           el.onload = () => resolve(el);
           el.onerror = () => reject(new Error('Atlas load failed: ' + atlasPath));
-          el.src = atlasPath;
+          el.src = atlasPath + '?v=20261215c';
         });
         this.atlasImages[atlasIndex] = img;
         const tex = gl.createTexture();
@@ -435,6 +435,19 @@ export class WebGLArtMeshRenderer {
           src = c;
         }
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+        // If the upload failed (oversized/unsupported), the texture stays
+        // incomplete and samples as opaque black. Retry at half size.
+        let err = gl.getError();
+        let cur = src;
+        while (err !== gl.NO_ERROR && (cur.width > 256 || cur.height > 256)) {
+          const c = document.createElement('canvas');
+          c.width = Math.max(1, Math.floor(cur.width / 2));
+          c.height = Math.max(1, Math.floor(cur.height / 2));
+          c.getContext('2d').drawImage(cur, 0, 0, c.width, c.height);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+          cur = c;
+          err = gl.getError();
+        }
         done++;
         onProgress?.(done, total);
         return tex;
