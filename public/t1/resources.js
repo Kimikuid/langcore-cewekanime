@@ -1,1 +1,1 @@
-window.studioFiles = ['master.png', 'model.psd'];
+window.studioFiles = ['master.png'];

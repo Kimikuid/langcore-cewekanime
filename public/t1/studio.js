@@ -1,8 +1,8 @@
 // Antigravity Studio V3, adapted for project-specific layer manifests.
 // The V3 example keeps its full solver under templates/studio-v3.
-import { WebGLArtMeshRenderer } from './artmesh.js?v=20261215c';
+import { WebGLArtMeshRenderer } from './artmesh.js?v=20261215d';
 
-import { PixelAttributionInspector, screenToCanvas4K } from './pixel-inspector.js?v=20261215c';
+import { PixelAttributionInspector, screenToCanvas4K } from './pixel-inspector.js?v=20261215d';
 
 const $ = id => document.getElementById(id);
 const all = selector => [...document.querySelectorAll(selector)];
@@ -30,7 +30,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const has = (obj, key) => Object.hasOwn(obj, key);
 
 async function start() {
-  const response = await fetch('./rig.json?v=20261215c', {cache:'no-cache'});
+  const response = await fetch('./rig.json?v=20261215d', {cache:'no-cache'});
   if (!response.ok) throw Error('缺少 rig.json，请重新构建工作台。');
   const rig = await response.json();
   const [w,h] = rig.canvasSize;
@@ -113,7 +113,7 @@ async function start() {
   if (files.includes('master.png')) {
     const master=new Image();
     master.alt='原画';
-    master.src='./master.png?v=20261215c';
+    master.src='./master.png?v=20261215d';
     $('original').append(master);
     $('resources').hidden=$('original').hidden=false;
   }
@@ -315,9 +315,34 @@ async function start() {
     if(Number.isFinite(opts.zoom)) setCamera(opts);
     render();
   }
+  // Adaptive render resolution (20261215d): start sharp (DPR up to 2; the old
+  // fixed 1.5 cap looked blurry on the phone) and step down only while frames
+  // stay slow. Never steps back up mid-session, so it cannot oscillate; a real
+  // width change re-arms it. DPR changes never touch camera/focus.
+  const dprLadder=[2,1.75,1.5,1.25,1];
+  let dprStep=0,dprWarmUntil=0,dprSlowWindows=0,dprLastWidth=0;
+  const currentDpr=()=>Math.min(dprLadder[dprStep],devicePixelRatio || 1);
+  function applyDpr() {
+    renderer.resize(innerWidth,innerHeight,currentDpr());
+    const el=$('build-ver');
+    if(el) el.textContent='build 20261215d \u00b7 DPR '+currentDpr().toFixed(2);
+  }
   function resize() {
-    renderer.resize(innerWidth,innerHeight,Math.min(1.5,devicePixelRatio || 1));
+    if(innerWidth!==dprLastWidth) {
+      dprLastWidth=innerWidth; dprStep=0; dprSlowWindows=0;
+      dprWarmUntil=performance.now()+1500;
+    }
+    applyDpr();
     if(view!=='custom') focus(view);
+  }
+  function adaptDpr(fps,now) {
+    if(now<dprWarmUntil || dprStep>=dprLadder.length-1) return;
+    if(fps<15) dprSlowWindows=2;
+    else if(fps<24) dprSlowWindows++;
+    else { dprSlowWindows=0; return; }
+    if(dprSlowWindows>=2) {
+      dprStep++; dprSlowWindows=0; dprWarmUntil=now+500; applyDpr();
+    }
   }
   function project(x,y) {
     const m=renderer.buildMvp(effective,explode);
@@ -475,17 +500,28 @@ async function start() {
     pointer.y=clamp(pointer.y+({ArrowUp:.12,ArrowDown:-.12}[e.key]??0));
   };
 
+  const drawPool=[];
   function render() {
     effective={...camera};
     if(!centered()) effective.panX-=336/(innerHeight*camera.zoom);
     frame=solve({...pose,hiddenLayers:[...hidden]});
-    drawList=[];
+    if(!drawList) drawList=[];
+    drawList.length=0;
+    let poolN=0;
     for(const [id,mesh] of renderer.layers) {
       const part=frame.layers[id];
       if(!part.visible) continue;
-      mesh.curPos.set(part.verts);
-      mesh.uploadPositions();
-      drawList.push({id,visible:true,opacity:part.opacity});
+      // Skip the GPU re-upload when positions match last frame (<0.001px):
+      // static layers in manual/preset poses then cost no buffer upload.
+      const cur=mesh.curPos,next=part.verts;
+      let same=cur.length===next.length;
+      if(same) for(let i=0;i<cur.length;i++) {
+        if(Math.abs(cur[i]-next[i])>0.001) { same=false; break; }
+      }
+      if(!same) { cur.set(next); mesh.uploadPositions(); }
+      const item=drawPool[poolN] ?? (drawPool[poolN]={id:'',visible:true,opacity:1});
+      item.id=id; item.visible=true; item.opacity=part.opacity; poolN++;
+      drawList.push(item);
     }
     renderer.render(drawList,effective,{wireframe:wire,explode});
     for(const [k,{input,value}] of sliders) {
@@ -571,13 +607,15 @@ async function start() {
     const dt=clamp((now-last)/1000,.001,.10);
     last=now;advance(dt,now);
     if(++fpsN && now-t0>=600) {
-      $('meta-fps').textContent=Math.round(fpsN*1000/(now-t0))+' FPS';
+      const fps=fpsN*1000/(now-t0);
+      $('meta-fps').textContent=Math.round(fps)+' FPS';
+      adaptDpr(fps,now);
       fpsN=0; t0=now;
     }
     raf=requestAnimationFrame(loop);
   }
   const api={rig,renderer,canvas,getPose,setPose,getMode:()=>mode,setMode,getExpression:()=>expression,
-    applyExpression,toast,getCamera:()=>({...camera}),setCamera,setView,project,getFrame:()=>frame,
+    applyExpression,toast,getDpr:()=>currentDpr(),getCamera:()=>({...camera}),setCamera,setView,project,getFrame:()=>frame,
     resetClock() {
       // Reset time-dependent drivers, including the previous camera's lag.
       frozen=true;cancelAnimationFrame(raf);

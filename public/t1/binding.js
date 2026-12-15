@@ -174,7 +174,11 @@
       const sinR=Math.sin(roll),cosR=Math.cos(roll);
       const sinX=Math.sin(yaw),sinY=Math.sin(pitch),shrinkX=1-Math.cos(yaw);
       const gazeX=limit(input.gazeX), gazeY=limit(input.gazeY);
-      const blink=unit(input.blink), open=unit(input.mouth), smile=unit(input.smile);
+      /* v2-patch */
+      const blink=limit(input.blink,-.3,1), open=unit(input.mouth);
+      const smileRaw=limit(input.smile,-1,1), smile=Math.max(0,smileRaw);
+      const surprise=unit(Math.max(-smileRaw,input.surprise||0));
+      const browIn={L:limit(input.browLY??input.browL??0),R:limit(input.browRY??input.browR??0)};
       const breath=limit(input.breath),lagX=limit(input.lagX),lagY=limit(input.lagY);
       const bx=limit(input.bodyX)*Math.sin((range.bodyDeg??0)*rad);
       const lift=(limit(input.bodyY)*Math.sin((range.bodyDeg??0)*rad)*.08+breath*.009)*hh;
@@ -190,7 +194,7 @@
         const eye=eyes[side], ocular=isEye.has(role) && eye?.center;
         const [ex,ey]=eye?.center || [0,0];
         const [ew,eh]=eye?.size || [0,0];
-        const shut=unit(input['blink'+side]??blink);
+        const shut=limit((input['blink'+side]??blink)-.18*surprise,-.3,1);
         const bend=.137-.282*smile;
         const lidAlpha=eye?.seal?ease(.54,.68,shut):ease(.66,.90,shut);
         const [tx,ty]=layer.drive?.pivot || [left+w*.5,top+h*.15];
@@ -203,7 +207,11 @@
           else if(role==='lash') opacity*=1-(eye.seal?ease(.59,.72,shut):lidAlpha);
           else opacity*=1-ease(.93,.998,shut);
         } else if(role==='cavity') {
-          opacity*=ease(.01,.12,open);
+          opacity*=ease(.02,.18,open)*(1-ease(.1,.5,surprise));
+        } else if(layer.id==='mouth_closed') {
+          opacity*=(1-ease(.05,.30,open))*(1-ease(.1,.5,surprise));
+        } else if(layer.id==='mouth_surprised') {
+          opacity*=ease(.05,.6,surprise);
         }
         for(let i=0;i<verts.length;i+=2) {
           let x=rest[i], y=rest[i+1];
@@ -259,7 +267,10 @@
           } else if(role==='brow') {
             const outward=side==='L' ? 1-u : u;
             const mask=layer.joinedBrow ? Math.sin(Math.PI*u)*Math.sin(Math.PI*v)*.55 : 1;
-            y+=hh*((.009-.032*outward)*smile+.008*shut)*mask;
+            const brow=browIn[side]||0;
+            const lift=brow>=0?brow*(5+3*outward):brow*(4+5*(1-outward));
+            y+=hh*((.009-.032*outward)*smile+.008*Math.max(0,shut))*mask
+               -lift-surprise*(3+outward);
           } else if((role==='mouth'||role==='cavity') && mouth.corners) {
             const [mx,my]=mouth.corners[0], [mw,mh]=mouth.size;
             const q=(x-mx)/mw, rel=2*q-1;
@@ -274,8 +285,15 @@
                 const lower=my+mh*.60+mw*.50*taper;
                 y=upper+v*Math.max(.05,(lower-upper)*open);
               } else {
-                y=my+(y-my)*open;
+                const grow=.12+.88*open, mcx=mx+mw/2;
+                y=my+(y-my)*grow;
+                x=mcx+(x-mcx)*(.72+.28*open);
               }
+            }
+            if(layer.id==='mouth_surprised') {
+              const mcx=mx+mw/2;
+              y=top+(y-top)*(.35+.65*surprise);
+              x=mcx+(x-mcx)*(.8+.2*surprise);
             }
             x+=smile*mw*.066*rel;
             y-=smile*mw*.078*rel*rel;

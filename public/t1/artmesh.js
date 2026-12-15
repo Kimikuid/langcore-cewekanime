@@ -412,7 +412,7 @@ export class WebGLArtMeshRenderer {
           const el = new Image();
           el.onload = () => resolve(el);
           el.onerror = () => reject(new Error('Atlas load failed: ' + atlasPath));
-          el.src = atlasPath + '?v=20261215c';
+          el.src = atlasPath + '?v=20261215d';
         });
         this.atlasImages[atlasIndex] = img;
         const tex = gl.createTexture();
@@ -447,6 +447,18 @@ export class WebGLArtMeshRenderer {
           gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
           cur = c;
           err = gl.getError();
+        }
+        // Mipmaps (20261215d): the atlas is minified on phone screens; plain
+        // LINEAR shimmers/softens. WebGL2 allows NPOT mipmaps. Anisotropy
+        // capped at 4 where available. Only after a clean upload.
+        if (err === gl.NO_ERROR) {
+          gl.generateMipmap(gl.TEXTURE_2D);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+          const aniso = gl.getExtension('EXT_texture_filter_anisotropic');
+          if (aniso) {
+            const maxAniso = Math.min(4, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT) || 1);
+            gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, maxAniso);
+          }
         }
         done++;
         onProgress?.(done, total);
